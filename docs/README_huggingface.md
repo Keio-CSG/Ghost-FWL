@@ -104,6 +104,33 @@ uv run python scripts/run_test.py --config configs/wds/test.yaml
 
 Set `checkpoint_path` in the YAML. Add `wds_max_shards: 1` for a quick end-to-end check.
 
+### OOD test set (FWL-ToPM)
+
+[arutema47/FWL-ToPM-OOD](https://huggingface.co/datasets/arutema47/FWL-ToPM-OOD) is the
+out-of-distribution test set released with [FWL-ToPM](https://keio-csg.github.io/FWL-ToPM/)
+(NeurIPS 2026): 500 frames from 10 viewpoints, recorded at a location separate from Ghost-FWL
+with the same sensor, acquisition settings and labels. It uses the same `ghost` shard layout,
+so the loaders here read it unchanged (gated: accept the terms on the Hub first).
+
+```bash
+uv run python scripts/run_test.py --config configs/wds/test_ood.yaml
+```
+
+`configs/wds/test_ood.yaml` is `test.yaml` with only the data source changed:
+
+```yaml
+wds_root: hf://arutema47/FWL-ToPM-OOD
+wds_annotation_key: annotation   # the OOD set has no annotation_expand
+test_wds_groups:
+- ood                            # all 10 viewpoints (ood/hist001 ... ood/hist010)
+```
+
+To extract it into the directory layout for the file-based tools:
+```bash
+uv run python scripts/extract_wds.py --root hf://arutema47/FWL-ToPM-OOD --config ghost \
+    --output /path/to/ood_dataset
+```
+
 ## Estimate
 ```bash
 uv run python scripts/run_estimate.py --config configs/wds/estimate.yaml
