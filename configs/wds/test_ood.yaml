@@ -44,11 +44,11 @@ attn_drop_rate: 0.2
 drop_path_rate: 0.2
 
 ###########################################################
-# Input - FWL-ToPM OOD test set (arutema47/FWL-ToPM-OOD, config: ghost)
+# Input - FWL-ToPM OOD test set (keio-csg/FWL-ToPM-OOD, config: ghost)
 ###########################################################
 # Out-of-distribution test set from FWL-ToPM (NeurIPS 2026): 500 frames, 10 viewpoints.
 # Same sensor, shard layout and labels as Ghost-FWL; gated on the Hub (accept the terms first).
-wds_root: hf://arutema47/FWL-ToPM-OOD
+wds_root: hf://keio-csg/FWL-ToPM-OOD
 wds_annotation_key: annotation  # the OOD set has no annotation_expand
 wds_cache_dir: ''  # hf:// roots only. Empty: stream shards over HTTP with Range-resume (no disk). Set: cache shards here (resumable, sha256-verified)
 
